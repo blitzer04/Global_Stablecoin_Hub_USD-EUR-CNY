@@ -10,6 +10,8 @@ The suite is designed for analysts and researchers to compare how fiat-pegged st
 
 ## :camera_flash: Snapshot
 
+**Reading the charts:** The variable protocol rates and the short, fixed Treasury reference series are not comparable risk exposures. The CNH panels show activity counts for selected contracts, not supply or USD volume; destination classifications depend on public labels, so zero labeled matches do not establish zero exchange or bridge activity.
+
 <img width="3734" height="5413" alt="image" src="https://github.com/user-attachments/assets/7c61f29e-90a1-4da1-a561-e0702143e71d" />
 
 ---
@@ -28,7 +30,7 @@ A line-chart comparison of the three primary dollar-yield instruments competing 
 
 * **Three-Way Race:** Plots the variable Ethena sUSDe APY, the governance-set Sky Savings Rate (SSR via sUSDS), and the 3-month US Treasury Bill as a risk-free reference.
 * **On-Chain vs Off-Chain Bridging:** T-Bill data is not on-chain; a 26-week hardcoded series of public Treasury data is layered against the on-chain rates to make the spread visible at a glance. For a production feed, the hardcoded series should be replaced with a manual-upload macro table.
-* **Spread Reading:** When sUSDe pulls above sUSDS, it signals positive funding rates on perps; when sUSDS sits above T-Bills, it indicates Sky is bidding to retain dollar deposits.
+* **Spread Reading:** Differences are descriptive. Protocol rates are variable and involve protocol and asset risks; Treasury rates are a benchmark, not a comparable deposit return.
 
 ### 3. EUR Stablecoin Supply with MiCA Phase Tag
 Tracks the post-MiCA European stablecoin landscape across EURC, EURS, and jEUR.
@@ -49,14 +51,14 @@ Tracks the offshore RMB stablecoin frontier — and documents why it remains a f
 
 * **Catalog Gap Workaround:** Neither CNHC nor AxCNH is in the `stablecoins_multichain` catalog, and no Dune price feed exists for them. Falls back to `tokens.transfers` filtered by hardcoded contract addresses identified via a probe query.
 * **Honest Metrics Choice:** The originally planned supply and USD-volume metrics returned nonsensical values (10^15-scale numbers from a likely non-canonical CNHC contract on BNB), so the visualization was restructured around `transfers`, `unique_senders`, and `unique_receivers` — counts cannot lie about activity level.
-* **Strategic Read:** Weekly counts in the single-to-low-double digits, with one 129-transfer deployment burst, confirm both projects are effectively dormant on-chain.
+* **Coverage:** Low weekly transfer counts describe the selected contracts and dates, not total usage across all deployments or off-chain channels.
 
 ### 6. CNH Stablecoin Corridor Analysis: Counterparty Distribution
 Classifies CNHC and AxCNH transfer destinations into CEX / Bridge / Other Contract / EOA buckets.
 
 * **Label-Driven Classification:** Joins `labels.cex_tokens` and `labels.owner_addresses` (with `owner_details.primary_category`) against transfer destination addresses, producing a structured corridor breakdown without relying on hand-curated lists.
 * **OTC-Desk Caveat:** Dune does not maintain a structured `OTC` label class. EOA flows could include OTC counterparties but cannot be reliably distinguished without proprietary attribution; the four-bucket classification is the most rigorous available from public labels.
-* **Headline Finding:** Across both tokens and both BNB plus Avalanche deployments, **zero CEX hits and zero bridge hits** — all flows go to EOA or Other Contract addresses. The strategic intent these projects signaled at launch has not translated into institutional-rail integration.
+* **Headline Finding:** The covered BNB and Avalanche contracts show zero matches to the CEX or bridge labels used by this query. Unlabelled destinations may include either.
 
 ---
 
